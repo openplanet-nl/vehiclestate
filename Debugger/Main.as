@@ -239,6 +239,10 @@ namespace VehicleDebugger
 			UI::SetNextItemWidth(width);
 			UI::SliderFloat("##airbrake", state.AirBrakeNormed, 0.0f, 1.0f);
 
+			NextRow("BrakeMalusRemaining01");
+			UI::SetNextItemWidth(width);
+			UI::SliderFloat("##brakemalus", state.BrakeMalusRemaining01, 0.0f, 1.0f);
+
 			NextRow("BulletTimeNormed");
 			UI::SetNextItemWidth(width);
 			UI::SliderFloat("##bullet", state.BulletTimeNormed, 0.0f, 1.0f);
