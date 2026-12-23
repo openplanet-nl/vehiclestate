@@ -260,10 +260,10 @@ namespace VehicleDebugger
 						+ Text::Format("%2X ", Dev::GetOffsetUint8(state, mem.Offset + 0xC))
 					);
 				} else {
-					UI::Text("\\F00No member info or no offset");
+					UI::Text("\\$F00No member info or no offset");
 				}
 			} else {
-				UI::Text("\\F00No class info");
+				UI::Text("\\$F00No class info");
 			}
 
 			NextRow("CruiseDisplaySpeed");
