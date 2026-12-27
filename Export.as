@@ -65,6 +65,13 @@ namespace VehicleState
 
 	// Get all vehicle vis states. Mostly used for debugging.
 	import array<CSceneVehicleVis@> GetAllVis(ISceneVis@ sceneVis) from "VehicleState";
+
+	// Get a clip player ghost from a CSceneVehicleVis
+	import NGameGhostClips_SClipPlayerGhost@ GetClipPlayerGhostFromVis(ISceneVis@ sceneVis, CSceneVehicleVis@ vis) from "VehicleState";
+
+	// Get all clip player ghosts. Mostly used for debugging.
+	import array<NGameGhostClips_SClipPlayerGhost@> GetAllClipPlayerGhosts(ISceneVis@ sceneVis) from "VehicleState";
+
 #elif MP4
 	// Get vehicle vis from a given player.
 	import CSceneVehicleVisState@ GetVis(CGameScene@ sceneVis, CGamePlayer@ player) from "VehicleState";

@@ -1,6 +1,7 @@
 #if TMNEXT
 namespace VehicleState
 {
+	uint GhostClipsManagerIndex = 37;
 	// -       ... : 5
 	// - 2021-06-08: 4
 	// - 2022-03-18: 11
@@ -47,7 +48,6 @@ namespace VehicleState
 	{
 		return GetVisFromId(sceneVis, GetPlayerVehicleID(player));
 	}
-
 
 	// Get the vehicle vis with the given entity ID.
 	CSceneVehicleVis@ GetVisFromId(ISceneVis@ sceneVis, uint vehicleEntityId)
@@ -249,6 +249,57 @@ namespace VehicleState
 		}
 
 		return VehicleType::CarSport;
+	}
+
+	// Get entity ID of the given clip player ghost that corresponds to a CSceneVehicleVis
+	// Same as .VisEntUId but its type is a TSceneUId
+	// When the ghost is not active, returns 0xff00000
+	uint GetVisEntityId(NGameGhostClips_SClipPlayerGhost@ ghost)
+	{
+		return Dev::GetOffsetUint32(ghost, 0);
+	}
+
+	// Get a clip player ghost from a CSceneVehicleVis
+	NGameGhostClips_SClipPlayerGhost@ GetClipPlayerGhostFromVis(ISceneVis@ sceneVis, CSceneVehicleVis@ vis)
+	{
+		const uint vehicleEntityId = GetEntityId(vis);
+		if (vehicleEntityId & 0xff000000 != 0x04000000) {
+			return null;
+		}
+
+		NGameGhostClips_SMgr@ ghostClipsMgr = Dev::ForceCast<NGameGhostClips_SMgr@>(
+			SceneVis::GetManager(sceneVis, GhostClipsManagerIndex)
+		).Get();
+		if (ghostClipsMgr is null) {
+			return null;
+		}
+
+		for (uint i = 0; i < ghostClipsMgr.Ghosts.Length; i++) {
+			if (GetVisEntityId(ghostClipsMgr.Ghosts[i]) == vehicleEntityId) {
+				return ghostClipsMgr.Ghosts[i];
+			}
+		}
+
+		return null;
+	}
+
+	// Get all clip player ghosts. Mostly used for debugging.
+	array<NGameGhostClips_SClipPlayerGhost@> GetAllClipPlayerGhosts(ISceneVis@ sceneVis)
+	{
+		array<NGameGhostClips_SClipPlayerGhost@> ret;
+
+		NGameGhostClips_SMgr@ ghostClipsMgr = Dev::ForceCast<NGameGhostClips_SMgr@>(
+			SceneVis::GetManager(sceneVis, GhostClipsManagerIndex)
+		).Get();
+		if (ghostClipsMgr is null) {
+			return ret;
+		}
+
+		for (uint i = 0; i < ghostClipsMgr.Ghosts.Length; i++) {
+			ret.InsertLast(ghostClipsMgr.Ghosts[i]);
+		}
+
+		return ret;
 	}
 
 	namespace Internal
