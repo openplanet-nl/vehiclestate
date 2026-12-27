@@ -239,6 +239,10 @@ namespace VehicleDebugger
 			UI::SetNextItemWidth(width);
 			UI::SliderFloat("##airbrake", state.AirBrakeNormed, 0.0f, 1.0f);
 
+			NextRow("BrakeMalusRemaining01");
+			UI::SetNextItemWidth(width);
+			UI::SliderFloat("##brakemalus", state.BrakeMalusRemaining01, 0.0f, 1.0f);
+
 			NextRow("BulletTimeNormed");
 			UI::SetNextItemWidth(width);
 			UI::SliderFloat("##bullet", state.BulletTimeNormed, 0.0f, 1.0f);
@@ -256,10 +260,10 @@ namespace VehicleDebugger
 						+ Text::Format("%2X ", Dev::GetOffsetUint8(state, mem.Offset + 0xC))
 					);
 				} else {
-					UI::Text("\\F00No member info or no offset");
+					UI::Text("\\$F00No member info or no offset");
 				}
 			} else {
-				UI::Text("\\F00No class info");
+				UI::Text("\\$F00No class info");
 			}
 
 			NextRow("CruiseDisplaySpeed");
