@@ -215,6 +215,12 @@ namespace VehicleDebugger
 #endif
 
 			if (!Setting_DisplayExtendedInformation) {
+#if TMNEXT
+				if (Setting_DisplayGhostInformation && entityId & 0xff000000 == 0x04000000) {
+					RenderClipPlayerGhostState(vehicle, width);
+				}
+#endif
+
 				UI::EndDisabled();
 				UI::PopStyleVar();
 				UI::PopStyleColor();
@@ -675,6 +681,12 @@ namespace VehicleDebugger
 			UI::SetNextItemWidth(width);
 			UI::SliderFloat("##RLWheelRotSpeed", state.RLWheelRotSpeed, -1000.0f, 1000.0f);
 
+#if TMNEXT
+			if (Setting_DisplayGhostInformation && entityId & 0xff000000 == 0x04000000) {
+				RenderClipPlayerGhostState(vehicle, width);
+			}
+#endif
+
 			UI::EndDisabled();
 			UI::PopStyleVar();
 			UI::PopStyleColor();
@@ -683,6 +695,61 @@ namespace VehicleDebugger
 
 		UI::PopID();
 	}
+
+#if TMNEXT
+	void RenderClipPlayerGhostState(CSceneVehicleVis@ vehicle, float width)
+	{
+		UI::TableNextRow();
+		UI::TableNextColumn();
+		UI::SeparatorText("\\$888Ghost Info");
+		UI::TableNextColumn();
+		UI::SeparatorText("");
+
+		NGameGhostClips_SClipPlayerGhost@ ghost = VehicleState::GetClipPlayerGhostFromVis(GetApp().GameScene, vehicle);
+		if (ghost is null) {
+			NextRow("\\$F00Error");
+			UI::Text("\\$F00Missing clip player ghost (it probably finished or hasn't started)");
+			return;
+		}
+
+		if (ghost.GhostModel is null) {
+			NextRow("\\$F00Error");
+			UI::Text("\\$F00Missing clip player ghost model");
+			return;
+		}
+
+		NextRow("Login");
+		UI::Text(ghost.GhostModel.GhostLogin);
+
+		NextRow("Trigram");
+		UI::Text(ghost.GhostModel.GhostTrigram);
+
+		NextRow("Country Path");
+		UI::Text(ghost.GhostModel.GhostCountryPath);
+
+		NextRow("Nickname");
+		UI::Text(ghost.GhostModel.GhostNickname);
+
+		NextRow("Light Trail Color");
+		UI::SetNextItemWidth(width);
+		UI::InputColor3("", ghost.GhostModel.LightTrailColor);
+
+		NextRow("Race Time");
+		UI::Text(Time::Format(ghost.GhostModel.RaceTime));
+
+		NextRow("Respawns");
+		UI::Text(tostring(ghost.GhostModel.NbRespawns));
+
+		NextRow("Stunts Score");
+		UI::Text(tostring(ghost.GhostModel.StuntsScore));
+
+		NextRow("Exe Version");
+		UI::Text(tostring(ghost.GhostModel.Validate_ExeVersion));
+
+		NextRow("Extra Tool Info");
+		UI::Text(tostring(ghost.GhostModel.Validate_ExtraTool_Info));
+	}
+#endif
 }
 
 #if SIG_DEVELOPER
