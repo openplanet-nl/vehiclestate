@@ -133,8 +133,7 @@ namespace VehicleState
 				return Dev::ForceCast<CSceneVehicleVis@>(nodVehicle).Get();
 			}
 
-			default: {
-				auto gameTerminal = GetGameTerminal();
+			default:
 				if (gameTerminal !is null) {
 					auto isViewingGhost = Dev::GetOffsetUint32(gameTerminal, Internal::OffsetIsViewingGhost) == 1;
 					if (isViewingGhost) {
@@ -146,7 +145,6 @@ namespace VehicleState
 				}
 
 				return null;
-			}
 		}
 	}
 
